@@ -265,7 +265,16 @@ antes do M8, abre o web) e "Ver meu ingresso" quando a pessoa já está inscrita
 Evento `unlisted` abre pelo link direto, mas não aparece na lista.
 
 **Critérios de aceite.** Lista sem não listados; página abre sem login; inscrito vê "Ver meu ingresso".
-**Testes:** lista (variáveis da query sem `include_unlisted`), página (estados), botão de mapa.
+**Testes:** lista (variáveis da query sem `include_unlisted`), página (estados), botão de mapa, capa (aspecto e `contentFit`, selos fora da arte).
+
+**Capa do evento (REA-112, igual ao web).** Nos cards da lista e no topo da página, a capa aparece
+**inteira**: caixa com `aspectRatio: 1200 / 630` (o admin recorta a capa nesse tamanho), `expo-image` com
+`contentFit="contain"` e, atrás, a mesma imagem com `contentFit="cover"` e `blurRadius`, para capas de outro
+formato não ganharem faixas vazias. Sem capa, o placeholder preenche a caixa. **Nada fica por cima da
+arte**: a data e os selos "Finalizado" / "Acontecendo agora" vão para o corpo do card (data ao lado do
+título, estado como o primeiro chip), porque a arte costuma trazer rostos e o link de inscrição até a
+borda. Referência: `EventCover` e `EventCard` do hub-community-frontend (PR #113). Conferir nos temas
+claro e escuro.
 
 ---
 
